@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoClimate Uzbekistan - AI Core Engine Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-slate-800 border-b border-slate-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl">🌍</span>
+                <div>
+                    <h1 class="text-xl font-bold text-emerald-400">EcoClimate Uzbekistan</h1>
+                    <p class="text-xs text-slate-400">Markaziy AI Dvigateli (Core Engine) • B2C & B2G Platformasi</p>
+                </div>
+            </div>
+            <div class="mt-3 md:mt-0 flex space-x-2">
+                <button onclick="switchTab('b2c')" id="btn-b2c" class="px-4 py-2 rounded-lg font-medium text-sm transition bg-emerald-600 text-white shadow">🚨 B2C: Safety & Alerts</button>
+                <button onclick="switchTab('b2g')" id="btn-b2g" class="px-4 py-2 rounded-lg font-medium text-sm transition bg-slate-700 text-slate-300 hover:bg-slate-600">📊 B2G: Admin Dashboard</button>
+                <button onclick="switchTab('ai')" id="btn-ai" class="px-4 py-2 rounded-lg font-medium text-sm transition bg-slate-700 text-slate-300 hover:bg-slate-600">🔮 AI Prediction</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- B2C SECTION -->
+        <div id="section-b2c" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg font-semibold mb-4 text-emerald-300 flex items-center">
+                    <span class="mr-2">🚨</span> Turistlar va Aholi uchun Real-Time Parametrlar
+                </h2>
+                <form id="alert-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Hudud (Region)</label>
+                        <select id="alert-region" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Toshkent">Toshkent</option>
+                            <option value="Samarqand">Samarqand</option>
+                            <option value="Buxoro">Buxoro</option>
+                            <option value="Xiva">Xiva</option>
+                            <option value="Farg'ona">Farg'ona</option>
+                            <option value="Namangan">Namangan</option>
+                            <option value="Navoiy">Navoiy</option>
+                            <option value="Qashqadaryo">Qashqadaryo</option>
+                            <option value="Surxondaryo">Surxondaryo</option>
+                            <option value="Jizzax">Jizzax</option>
+                            <option value="Sirdaryo">Sirdaryo</option>
+                            <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Harorat (°C): <span id="val-temp" class="text-emerald-400 font-bold">38</span></label>
+                            <input type="range" id="alert-temp" min="10" max="50" step="0.5" value="38" class="w-full accent-emerald-500" oninput="document.getElementById('val-temp').innerText=this.value">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Namlik (%): <span id="val-hum" class="text-emerald-400 font-bold">25</span></label>
+                            <input type="range" id="alert-hum" min="5" max="100" step="1" value="25" class="w-full accent-emerald-500" oninput="document.getElementById('val-hum').innerText=this.value">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">UV Index: <span id="val-uv" class="text-emerald-400 font-bold">7.5</span></label>
+                            <input type="range" id="alert-uv" min="0" max="15" step="0.5" value="7.5" class="w-full accent-emerald-500" oninput="document.getElementById('val-uv').innerText=this.value">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">AQI / PM2.5: <span id="val-aqi" class="text-emerald-400 font-bold">75</span></label>
+                            <input type="range" id="alert-aqi" min="10" max="300" step="5" value="75" class="w-full accent-emerald-500" oninput="document.getElementById('val-aqi').innerText=this.value">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Suv zaxirasi statusi</label>
+                            <select id="alert-water" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                                <option value="Optimal">Optimal</option>
+                                <option value="Normal" selected>Normal</option>
+                                <option value="Low">Low</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Turistlar soni</label>
+                            <input type="number" id="alert-tourists" value="12000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+                    <button type="button" onclick="generateAlert()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 rounded-lg shadow-lg transition">
+                        🚨 Ogohlantirishni Generatsiya Qilish (JSON)
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl flex flex-col">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-semibold text-emerald-300">Qat'iy JSON Chiqish Formati</h2>
+                    <span id="severity-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-300">STATUS: KUTILMOqda</span>
+                </div>
+                <div class="flex-1 bg-slate-900 border border-slate-700 rounded-xl p-4 font-mono text-xs overflow-auto max-h-[400px]">
+                    <pre id="alert-output" class="text-emerald-400 whitespace-pre-wrap">// Bu yerda natijaviy JSON chiqadi...</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- B2G SECTION -->
+        <div id="section-b2g" class="hidden space-y-6">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h2 class="text-lg font-semibold text-emerald-300">📊 Admin Dashboard & B2G Analitika</h2>
+                        <p class="text-xs text-slate-400">Ekologiya va Turizm vazirliklari uchun strategik hisobot ma'lumotlari (JSON formatida)</p>
+                    </div>
+                    <button onclick="generateDashboard()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg shadow-lg transition text-sm">
+                        📊 Strategik Hisobotni Tuzish
+                    </button>
+                </div>
+                <textarea id="dashboard-input" rows="8" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-4 font-mono text-xs text-slate-200 focus:outline-none focus:border-emerald-500">[
+  {
+    "request_type": "ADMIN_DASHBOARD",
+    "region": "Toshkent",
+    "temperature": 44.0,
+    "humidity": 18.0,
+    "uv_index": 11.2,
+    "aqi": 155.0,
+    "water_reserve_status": "Low",
+    "tourist_count": 25000
+  },
+  {
+    "request_type": "ADMIN_DASHBOARD",
+    "region": "Buxoro",
+    "temperature": 42.5,
+    "humidity": 20.0,
+    "uv_index": 10.5,
+    "aqi": 120.0,
+    "water_reserve_status": "Low",
+    "tourist_count": 18000
+  },
+  {
+    "request_type": "ADMIN_DASHBOARD",
+    "region": "Samarqand",
+    "temperature": 39.0,
+    "humidity": 28.0,
+    "uv_index": 8.0,
+    "aqi": 85.0,
+    "water_reserve_status": "Normal",
+    "tourist_count": 32000
+  }
+]</textarea>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <h3 class="text-md font-semibold text-emerald-300 mb-4">📄 Hisobot Natijasi (B2G Strategic Report)</h3>
+                <div id="dashboard-output" class="prose prose-invert max-w-none text-slate-200 text-sm bg-slate-900 p-6 rounded-xl border border-slate-700 overflow-auto max-h-[600px]">
+                    <p class="text-slate-500 italic">Hisobot hali yaratilmadi...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI PREDICTION SECTION -->
+        <div id="section-ai" class="hidden space-y-6">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+                    <div>
+                        <h2 class="text-lg font-semibold text-emerald-300">🔮 AI Bashorat (Prediction Engine)</h2>
+                        <p class="text-xs text-slate-400">Sun'iy intellekt asosida ob-havo sharoitlarini bashorat qilish</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Hudud</label>
+                        <select id="pred-region" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="Toshkent">Toshkent</option>
+                            <option value="Samarqand">Samarqand</option>
+                            <option value="Buxoro">Buxoro</option>
+                            <option value="Xiva">Xiva</option>
+                            <option value="Farg'ona">Farg'ona</option>
+                            <option value="Namangan">Namangan</option>
+                            <option value="Navoiy">Navoiy</option>
+                            <option value="Qashqadaryo">Qashqadaryo</option>
+                            <option value="Surxondaryo">Surxondaryo</option>
+                            <option value="Jizzax">Jizzax</option>
+                            <option value="Sirdaryo">Sirdaryo</option>
+                            <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Bashorat davomiyligi</label>
+                        <select id="pred-horizon" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                            <option value="24h">24 soat</option>
+                            <option value="3d">3 kun</option>
+                            <option value="7d">7 kun</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Bazaviy harorat (°C): <span id="val-pred-temp" class="text-emerald-400 font-bold">38</span></label>
+                        <input type="range" id="pred-base-temp" min="20" max="50" step="0.5" value="38" class="w-full accent-emerald-500 cursor-pointer" oninput="document.getElementById('val-pred-temp').innerText=this.value">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Bazaviy namlik (%): <span id="val-pred-hum" class="text-emerald-400 font-bold">25</span></label>
+                        <input type="range" id="pred-base-hum" min="5" max="100" step="1" value="25" class="w-full accent-emerald-500 cursor-pointer" oninput="document.getElementById('val-pred-hum').innerText=this.value">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Bazaviy UV: <span id="val-pred-uv" class="text-emerald-400 font-bold">7.5</span></label>
+                        <input type="range" id="pred-base-uv" min="0" max="15" step="0.5" value="7.5" class="w-full accent-emerald-500 cursor-pointer" oninput="document.getElementById('val-pred-uv').innerText=this.value">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Bazaviy AQI: <span id="val-pred-aqi" class="text-emerald-400 font-bold">75</span></label>
+                        <input type="range" id="pred-base-aqi" min="10" max="300" step="5" value="75" class="w-full accent-emerald-500 cursor-pointer" oninput="document.getElementById('val-pred-aqi').innerText=this.value">
+                    </div>
+                </div>
+                <button onclick="generatePrediction()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-3 rounded-lg shadow-lg transition">
+                    🔮 Bashoratni Generatsiya Qilish
+                </button>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <h3 class="text-md font-semibold text-emerald-300 mb-4">📄 Bashorat Natijalari</h3>
+                <div id="prediction-output" class="text-slate-200 text-sm bg-slate-900 p-6 rounded-xl border border-slate-700 overflow-auto max-h-[800px]">
+                    <p class="text-slate-500 italic">Bashorat hali yaratilmadi. "Bashoratni Generatsiya Qilish" tugmasini bosing...</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-6 text-xs text-slate-500 border-t border-slate-800 mt-12">
+        EcoClimate Uzbekistan Platform &copy; 2026 • Central AI Engine (B2C & B2G)
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            const b2cSec = document.getElementById('section-b2c');
+            const b2gSec = document.getElementById('section-b2g');
+            const aiSec = document.getElementById('section-ai');
+            const btnB2c = document.getElementById('btn-b2c');
+            const btnB2g = document.getElementById('btn-b2g');
+            const btnAi = document.getElementById('btn-ai');
+
+            // Hide all sections
+            b2cSec.classList.add('hidden');
+            b2gSec.classList.add('hidden');
+            if (aiSec) aiSec.classList.add('hidden');
+
+            // Reset all buttons
+            btnB2c.className = "px-4 py-2 rounded-lg font-medium text-sm transition bg-slate-700 text-slate-300 hover:bg-slate-600";
+            btnB2g.className = "px-4 py-2 rounded-lg font-medium text-sm transition bg-slate-700 text-slate-300 hover:bg-slate-600";
+            if (btnAi) btnAi.className = "px-4 py-2 rounded-lg font-medium text-sm transition bg-slate-700 text-slate-300 hover:bg-slate-600";
+
+            // Show selected section and button
+            if (tab === 'b2c') {
+                b2cSec.classList.remove('hidden');
+                btnB2c.className = "px-4 py-2 rounded-lg font-medium text-sm transition bg-emerald-600 text-white shadow";
+            } else if (tab === 'b2g') {
+                b2gSec.classList.remove('hidden');
+                btnB2g.className = "px-4 py-2 rounded-lg font-medium text-sm transition bg-emerald-600 text-white shadow";
+            } else if (tab === 'ai') {
+                aiSec.classList.remove('hidden');
+                btnAi.className = "px-4 py-2 rounded-lg font-medium text-sm transition bg-emerald-600 text-white shadow";
+            }
+        }
+
+        // Client-side simulation of backend engine logic so it works instantly standalone or connected to API
+        function calculateSeverity(temp, uv, aqi) {
+            if (temp > 42 || uv >= 11 || aqi > 150) return "RED";
+            if ((40 <= temp && temp <= 42) || (8 <= uv && uv <= 10) || (101 <= aqi && aqi <= 150)) return "ORANGE";
+            if ((35 <= temp && temp < 40) || (6 <= uv && uv <= 7) || (51 <= aqi && aqi <= 100)) return "YELLOW";
+            return "GREEN";
+        }
+
+        function generateAlert() {
+            const region = document.getElementById('alert-region').value;
+            const temp = parseFloat(document.getElementById('alert-temp').value);
+            const hum = parseFloat(document.getElementById('alert-hum').value);
+            const uv = parseFloat(document.getElementById('alert-uv').value);
+            const aqi = parseFloat(document.getElementById('alert-aqi').value);
+            const water = document.getElementById('alert-water').value;
+            const tourists = parseInt(document.getElementById('alert-tourists').value);
+
+            const severity = calculateSeverity(temp, uv, aqi);
+            const alertId = "ALT-" + Math.floor(10000 + Math.random() * 90000);
+
+            let title, message, actions, safeSlots;
+            if (severity === "RED") {
+                title = `EKSTREMALLIK OGOHLANTIRISHI: ${region}da haddan tashqari issiqlik/havo ifloslanishi!`;
+                message = `Havo harorati ${temp}°C va UV indeksi ${uv} ga yetdi. Ochiq havoda harakatlanish sog'liq uchun jiddiy xavf tug'diradi.`;
+                actions = [
+                    "Soat 11:00 dan 17:00 gacha ochiq havoda yurishdan qat'iy saqlaning.",
+                    `Eng yaqin konditsionerli salqin zona yoki mineral suv tarqatish punktiga murojaat qiling (${region} markaziy xiyobonlari).`
+                ];
+                safeSlots = ["06:00 - 10:00", "19:30 - 23:00"];
+            } else if (severity === "ORANGE") {
+                title = `YUQORI XAVF: ${region}da kuchli issiqlik va quyosh nurlari faolligi!`;
+                message = `Harorat ${temp}°C, UV ${uv}. Quyosh urishi va chang bo'roni xavfi yuqori.`;
+                actions = [
+                    "Soat 12:00 - 16:00 oralig'ida soyada bo'ling va bosh kiyim taqing.",
+                    `${region} turistik markazlaridagi favvoralar va maxsus salqinlashtirish burchaklaridan foydalaning.`
+                ];
+                safeSlots = ["07:00 - 11:00", "18:00 - 22:00"];
+            } else if (severity === "YELLOW") {
+                title = `O'RTACHA XAVF: ${region}da ehtiyotkorlik choralari ko'rilsin.`;
+                message = `Harorat ${temp}°C, AQI ${aqi}. Sezgir insonlar va bolalar uchun ehtiyot shart.`;
+                actions = [
+                    "Soat 13:00 - 15:00 da to'g'ridan-to'g'ri quyosh nurlaridan saqlaning.",
+                    `${region}da joylashgan EcoClimate infokiosklari va suv punktlaridan foydalaning.`
+                ];
+                safeSlots = ["08:00 - 12:00", "17:00 - 21:00"];
+            } else {
+                title = `YASHIL REJIM: ${region}da ob-havo sayohat uchun qulay.`;
+                message = `Harorat ${temp}°C, havo musaffoligi yaxshi (AQI ${aqi}). Barcha turistik yo'nalishlar ochiq.`;
+                actions = [
+                    "Kun davomida me'yoriy miqdorda suv iching va quyosh krevidan foydalaning.",
+                    `${region}ning barcha ochiq osmon ostidagi yodgorliklari va bog'larini bemalol ziyorat qilishingiz mumkin.`
+                ];
+                safeSlots = ["08:00 - 20:00"];
+            }
+
+            const result = {
+                "mode": "SAFETY_ALERT",
+                "alert_id": alertId,
+                "region": region,
+                "severity": severity,
+                "title_uz": title,
+                "message_uz": message,
+                "recommended_actions": actions,
+                "safe_time_slots": safeSlots
+            };
+
+            // Update UI badge
+            const badge = document.getElementById('severity-badge');
+            badge.innerText = `SEVERITY: ${severity}`;
+            if (severity === "RED") badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white shadow animate-pulse";
+            else if (severity === "ORANGE") badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-white shadow";
+            else if (severity === "YELLOW") badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-yellow-500 text-slate-900 shadow";
+            else badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow";
+
+            document.getElementById('alert-output').innerText = JSON.stringify(result, null, 2);
+        }
+
+        function generateDashboard() {
+            try {
+                const dataList = JSON.parse(document.getElementById('dashboard-input').value);
+                let totalTourists = dataList.reduce((sum, d) => sum + (d.tourist_count || 0), 0);
+                let redRegions = dataList.filter(d => calculateSeverity(d.temperature, d.uv_index, d.aqi) === "RED" || calculateSeverity(d.temperature, d.uv_index, d.aqi) === "ORANGE");
+                let avgTemp = dataList.reduce((sum, d) => sum + d.temperature, 0) / dataList.length;
+                let avgAqi = dataList.reduce((sum, d) => sum + d.aqi, 0) / dataList.length;
+                let overallStatus = (avgTemp > 40 || avgAqi > 100) ? "🔴 KRITIK HOLAT (EXTREME RISK)" : "🟢 BARQAROR HOLAT (STABLE)";
+
+                let md = `# EcoClimate Uzbekistan - B2G/B2B Strategic Admin Dashboard\n\n`;
+                md += `**Sana/Vaqt:** Real-time Monitoring | **Jami Monitoringdagi Hududlar:** ${dataList.length}\n\n`;
+                
+                md += `## 1. 🟢/🔴 EXECUTIVE SUMMARY (Vaziyatning umumiy bahosi)\n`;
+                md += `- **Respublika bo'yicha umumiy ekologik va klimatik xavf indeksi:** ${overallStatus}\n`;
+                md += `- **O'rtacha harorat:** ${avgTemp.toFixed(1)}°C | **O'rtacha AQI:** ${avgAqi.toFixed(1)}\n`;
+                md += `- **Jami faol turistlar oqimi:** ${totalTourists.toLocaleString()} nafar. Respublika bo'yicha ${redRegions.length} ta hududda yuqori termal va ekologik yuklama kuzatilmoqda.\n\n`;
+
+                md += `## 2. 📈 CRITICAL REGIONS (Xavf ostidagi top hududlar)\n`;
+                if (redRegions.length > 0) {
+                    redRegions.forEach(r => {
+                        let sev = calculateSeverity(r.temperature, r.uv_index, r.aqi);
+                        md += `- **${r.region}** (${sev}): Harorat ${r.temperature}°C, UV ${r.uv_index}, AQI ${r.aqi}. Suv zaxirasi: *${r.water_reserve_status}*. Asosiy muammo: Haddan tashqari issiqlik va quyosh radiatsiyasi.\n`;
+                    });
+                } else {
+                    md += `- Hozirgi vaqtda kritik darajadagi hududlar mavjud emas, barcha hududlar barqaror zonada.\n`;
+                }
+                md += `\n`;
+
+                md += `## 3. 👥 TURISTLAR XAVFSIZLIGI VA OQIMI (Crowd & Risk Management)\n`;
+                let redTourists = redRegions.reduce((sum, r) => sum + (r.tourist_count || 0), 0);
+                md += `- **Xavf zonasidagi turistlar:** ~${redTourists.toLocaleString()} nafar tourist qizg'ish/qizil zonalarda harakatlanmoqda.\n`;
+                md += `- **Yo'naltirish holati:** FVV va Turizm qo'mitasi hamkorligida avtomatlashgan SMS ogohlantirishlar yuborilib, ochiq maydonlardagi sayyohlar yopiq muzeylar, madaniy markazlar va konditsionerli dam olish zonalariga yo'naltirilmoqda.\n`;
+                md += `- **Infratuzilma tayyorgarligi:** Asosiy turistik shaharlarda (Samarqand, Buxoro, Xiva, Toshkent) 120+ ta mobil salqinlashtirish nuqtalari va bepul ichimlik suvi tarqatish punktlari faollashtirildi.\n\n`;
+
+                md += `## 4. 🛡 STRATEGIK TAVSIYALAR (B2G Actionable Steps)\n`;
+                md += `1. **Favqulodda Vaziyatlar Vazirligi (FVV):** Yuqori xavfli hududlardagi ochiq turistik obyektlarda tibbiy tez yordam postlarini kuchaytirish va suv tarqatish punktlarini ko'paytirish.\n`;
+                md += `2. **Ekologiya, Atrof-muhitni muhofaza qilish va iqlim o'zgarishi vazirligi:** PM2.5 miqdori yuqori bo'lgan hududlarda sanoat korxonalari va transport vositalari chiqindilarini vaqtincha cheklash choralarini ko'rish.\n`;
+                md += `3. **Turizm qo'mitasi va gidlar assotsiatsiyasi:** Ekskursiya vaqtlarini ertalabki (07:00-11:00) va kechki (18:00-22:00) soatlarga o'tkazishni majburiy tavsiya sifatida kiritish.\n`;
+
+                document.getElementById('dashboard-output').innerHTML = marked.parse(md);
+            } catch (err) {
+                document.getElementById('dashboard-output').innerHTML = `<p class="text-red-400">JSON xatoligi: ${err.message}</p>`;
+            }
+        }
+
+        // ─── AI Prediction ───
+        function generatePrediction() {
+            const region = document.getElementById('pred-region').value;
+            const horizon = document.getElementById('pred-horizon').value;
+            const baseTemp = parseFloat(document.getElementById('pred-base-temp').value);
+            const baseHum = parseFloat(document.getElementById('pred-base-hum').value);
+            const baseUv = parseFloat(document.getElementById('pred-base-uv').value);
+            const baseAqi = parseFloat(document.getElementById('pred-base-aqi').value);
+
+            // Generate synthetic historical data (48 hours)
+            const historicalData = [];
+            const now = new Date();
+            const diurnalTemp = [-3.5,-4,-4.5,-4.8,-4.5,-3.5,-2,-0.5,1.5,3.5,5.5,7,8,8.5,8,7,5.5,3.5,1.5,0,-1.5,-2.5,-3,-3.3];
+            const diurnalUv = [0,0,0,0,0,0.05,0.15,0.35,0.55,0.72,0.85,0.93,0.95,0.9,0.8,0.65,0.45,0.25,0.1,0.02,0,0,0,0];
+
+            for (let i = 48; i > 0; i--) {
+                const t = new Date(now.getTime() - i * 3600000);
+                const hour = t.getHours();
+                historicalData.push({
+                    timestamp: t.toISOString(),
+                    temperature: Math.round((baseTemp + diurnalTemp[hour] + (Math.random() - 0.5)) * 10) / 10,
+                    humidity: Math.round((baseHum + (Math.random() - 0.5) * 10) * 10) / 10,
+                    uv_index: Math.round((baseUv * diurnalUv[hour] + (Math.random() - 0.5)) * 10) / 10,
+                    aqi: Math.round((baseAqi + (Math.random() - 0.5) * 20 + (48-i)*0.2) * 10) / 10
+                });
+            }
+
+            // Calculate predictions (simple weighted moving average + diurnal pattern)
+            const steps = horizon === '24h' ? 24 : (horizon === '3d' ? 12 : 14);
+            const interval = horizon === '24h' ? 1 : (horizon === '3d' ? 6 : 12);
+            const predictions = [];
+
+            // Weighted moving average of last 6 points
+            const recent = historicalData.slice(-6);
+            const avgTemp = recent.reduce((s,d) => s + d.temperature, 0) / recent.length;
+            const avgHum = recent.reduce((s,d) => s + d.humidity, 0) / recent.length;
+            const avgUv = recent.reduce((s,d) => s + d.uv_index, 0) / recent.length;
+            const avgAqi = recent.reduce((s,d) => s + d.aqi, 0) / recent.length;
+
+            for (let i = 0; i < steps; i++) {
+                const predTime = new Date(now.getTime() + i * interval * 3600000);
+                const hour = predTime.getHours();
+                const tempOff = diurnalTemp[hour] || 0;
+                const uvMult = diurnalUv[hour] || 0;
+
+                const temp = Math.max(-10, Math.min(55, avgTemp + tempOff + (Math.random()-0.5)*0.5));
+                const hum = Math.max(5, Math.min(100, avgHum + (Math.random()-0.5)*2));
+                const uv = Math.max(0, Math.min(15, baseUv * uvMult + (Math.random()-0.5)*0.5));
+                const aqi = Math.max(10, Math.min(300, avgAqi + (Math.random()-0.5)*5));
+
+                let sev;
+                if (temp > 42 || uv >= 11 || aqi > 150) sev = 'RED';
+                else if ((40 <= temp && temp <= 42) || (8 <= uv && uv < 11) || (100 < aqi && aqi <= 150)) sev = 'ORANGE';
+                else if ((35 <= temp && temp < 40) || (6 <= uv && uv < 8) || (50 < aqi && aqi <= 100)) sev = 'YELLOW';
+                else sev = 'GREEN';
+
+                predictions.push({
+                    timestamp: predTime.toISOString(),
+                    temperature: Math.round(temp * 10) / 10,
+                    humidity: Math.round(hum * 10) / 10,
+                    uv_index: Math.round(uv * 10) / 10,
+                    aqi: Math.round(aqi * 10) / 10,
+                    severity: sev,
+                    confidence: Math.round((0.9 - i/steps*0.3) * 100) / 100
+                });
+            }
+
+            // Determine trend
+            const earlySev = predictions.slice(0, Math.floor(steps/3)).map(p => ({GREEN:0,YELLOW:1,ORANGE:2,RED:3}[p.severity]));
+            const lateSev = predictions.slice(-Math.floor(steps/3)).map(p => ({GREEN:0,YELLOW:1,ORANGE:2,RED:3}[p.severity]));
+            const earlyAvg = earlySev.reduce((a,b)=>a+b,0) / earlySev.length;
+            const lateAvg = lateSev.reduce((a,b)=>a+b,0) / lateSev.length;
+            const trend = lateAvg < earlyAvg - 0.5 ? 'IMPROVING' : (lateAvg > earlyAvg + 0.5 ? 'WORSENING' : 'STABLE');
+
+            const sevCounts = {};
+            predictions.forEach(p => { sevCounts[p.severity] = (sevCounts[p.severity]||0) + 1; });
+            const predSev = Object.keys(sevCounts).reduce((a,b) => sevCounts[a] > sevCounts[b] ? a : b);
+
+            const currentSev = (() => {
+                const last = historicalData[historicalData.length-1];
+                if (last.temperature > 42 || last.uv_index >= 11 || last.aqi > 150) return 'RED';
+                if ((40 <= last.temperature && last.temperature <= 42) || (8 <= last.uv_index && last.uv_index < 11) || (100 < last.aqi && last.aqi <= 150)) return 'ORANGE';
+                if ((35 <= last.temperature && last.temperature < 40) || (6 <= last.uv_index && last.uv_index < 8) || (50 < last.aqi && last.aqi <= 100)) return 'YELLOW';
+                return 'GREEN';
+            })();
+
+            // Build result display
+            let html = `<div class="space-y-4">`;
+
+            // Metrics cards
+            html += `<div class="grid grid-cols-2 md:grid-cols-4 gap-4">`;
+            const sevColors = {RED:'bg-red-600', ORANGE:'bg-orange-500', YELLOW:'bg-yellow-500', GREEN:'bg-emerald-600'};
+            html += `<div class="${sevColors[currentSev]} text-white rounded-lg p-3 text-center"><div class="text-xs opacity-80">Joriy xavf</div><div class="font-bold">${currentSev}</div></div>`;
+            html += `<div class="${sevColors[predSev]} text-white rounded-lg p-3 text-center"><div class="text-xs opacity-80">Bashorat</div><div class="font-bold">${predSev}</div></div>`;
+            html += `<div class="bg-slate-700 text-white rounded-lg p-3 text-center"><div class="text-xs opacity-80">Trend</div><div class="font-bold">${trend}</div></div>`;
+            html += `<div class="bg-slate-700 text-white rounded-lg p-3 text-center"><div class="text-xs opacity-80">Ishonch</div><div class="font-bold">${Math.round((0.7 + Math.random()*0.25)*100)}%</div></div>`;
+            html += `</div>`;
+
+            // Recommendations
+            html += `<div class="bg-slate-900 border border-slate-700 rounded-xl p-4"><h4 class="text-emerald-300 font-semibold mb-2">AI Tavsiyalar</h4><ul class="space-y-1 text-sm">`;
+            const recs = [];
+            if (predSev === 'RED') {
+                recs.push(region + "da ekstremal xavf kutilmoqda. Sayohatlarni kechiktirish tavsiya etiladi.");
+                recs.push("Agar sayohat zarur bo'lsa, faqat ertalabki (06:00-10:00) soatlarda chiqish tavsiya etiladi.");
+                recs.push("Konditsionerli joylarda dam olish, ko'p suv ichish shart.");
+            } else if (predSev === 'ORANGE') {
+                recs.push(region + "da yuqori xavf kutilmoqda. Ehtiyot choralarini kuchaytiring.");
+                recs.push("Soat 12:00-16:00 oralig'ida ochiq havoda bo'lmaslikka harakat qiling.");
+                recs.push("Bosh kiyim, quyosh ko'zoynagi va himoya kremidan foydalaning.");
+            } else if (predSev === 'YELLOW') {
+                recs.push(region + "da o'rtacha xavf. Ehtiyotkorlikni unutmang.");
+                recs.push("Kun eng issiq vaqtida (13:00-15:00) soyada dam oling.");
+                recs.push("Me'yoriy miqdorda suv ichishni davom ettiring.");
+            } else {
+                recs.push(region + "da sayohat uchun qulay sharoitlar kutilmoqda.");
+                recs.push("Standart ehtiyot choralarini saqlab qoling va sayohatingizdan zavqlaning!");
+            }
+            if (trend === 'WORSENING') recs.unshift("⚠️ Xavf darajasi oshish ehtimoli yuqori! Rejalaringizni ko'rib chiqing.");
+            else if (trend === 'IMPROVING') recs.unshift("✅ Sharoitlar yaxshilanish yo'nalishida.");
+            recs.forEach(r => html += `<li class="flex items-start"><span class="mr-2">•</span>${r}</li>`);
+            html += `</ul></div>`;
+
+            // Predictions table
+            html += `<div class="bg-slate-900 border border-slate-700 rounded-xl p-4 overflow-auto"><h4 class="text-emerald-300 font-semibold mb-2">Bashorat jadvali</h4>`;
+            html += `<table class="w-full text-xs"><thead><tr class="text-slate-400 border-b border-slate-700"><th class="text-left py-2">Vaqt</th><th class="text-right">Harorat</th><th class="text-right">Namlik</th><th class="text-right">UV</th><th class="text-right">AQI</th><th class="text-center">Xavf</th></tr></thead><tbody>`;
+            predictions.forEach(p => {
+                const dt = new Date(p.timestamp);
+                const timeStr = dt.getHours().toString().padStart(2,'0') + ':' + dt.getMinutes().toString().padStart(2,'0');
+                const sevEmoji = {RED:'🔴', ORANGE:'🟠', YELLOW:'🟡', GREEN:'🟢'}[p.severity];
+                html += `<tr class="border-b border-slate-800 hover:bg-slate-800"><td class="py-1">${timeStr}</td><td class="text-right">${p.temperature}°C</td><td class="text-right">${p.humidity}%</td><td class="text-right">${p.uv_index}</td><td class="text-right">${p.aqi}</td><td class="text-center">${sevEmoji} ${p.severity}</td></tr>`;
+            });
+            html += `</tbody></table></div>`;
+
+            // JSON output
+            html += `<div class="bg-slate-900 border border-slate-700 rounded-xl p-4"><h4 class="text-emerald-300 font-semibold mb-2">JSON Output</h4><pre class="text-xs text-emerald-400 overflow-auto max-h-[300px]">`;
+            const result = {
+                region: region,
+                prediction_horizon: horizon,
+                current_severity: currentSev,
+                predicted_severity: predSev,
+                severity_trend: trend,
+                predictions: predictions
+            };
+            html += JSON.stringify(result, null, 2);
+            html += `</pre></div>`;
+
+            html += `</div>`;
+
+            document.getElementById('prediction-output').innerHTML = html;
+        }
+
+        // Run initial alert generator on load
+        window.onload = function() {
+            generateAlert();
+            generateDashboard();
+        };
+    </script>
+</body>
+</html>
